@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <urlset xmlns="https://www.sitemaps.org/schemas/sitemap/0.9">
 	<url>
-		<loc>https://www.guidedpiano.com</loc>
+		<loc>https://www.guidedpiano.com/</loc>
+		<lastmod>2026-12-10</lastmod>
+	</url>
+	<url>
+		<loc>https://www.guidedpiano.com/piano-check</loc>
 		<lastmod>2026-12-10</lastmod>
 	</url>
 </urlset>
