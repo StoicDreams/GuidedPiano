@@ -516,6 +516,9 @@ max-height: 20em;
 overflow-y: auto;
 font-family: var(--font-family-mono, monospace);
 }
+/* The native look ignores the background on some systems, such as WebKitGTK, leaving light text on a light box. */
+select { appearance:none; -webkit-appearance:none; cursor:pointer; background-image:linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position:right calc(0.5em + 5px) center, right 0.5em center; background-size:5px 5px; background-repeat:no-repeat; padding-right:calc(1em + 10px); }
+select option, select optgroup { color:#000; background-color:#fff; }
 </style>
 `
     });

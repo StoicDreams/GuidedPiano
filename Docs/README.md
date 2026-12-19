@@ -1,6 +1,6 @@
 # Guided Piano
 
-[Version: 0.1.45](https://github.com/StoicDreams/GuidedPiano)
+[Version: 0.1.46](https://github.com/StoicDreams/GuidedPiano)
 
 [WebUI](https://github.com/StoicDreams/WebUI)
 
