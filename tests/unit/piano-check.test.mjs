@@ -18,9 +18,9 @@ async function fakeMidi(page, { deny = false, denySysex = false, pianoName = 'Sy
         const input = {
             id: 'piano-in', name: pianoName, manufacturer: 'Williams',
             addEventListener(type, fn) { if (type === 'midimessage') listeners.add(fn); },
-            removeEventListener(type, fn) { listeners.delete(fn); },
+            removeEventListener(_type, fn) { listeners.delete(fn); },
         };
-        window.__pianoSends = bytes => listeners.forEach(fn => fn({ data: new Uint8Array(bytes) }));
+        window.__pianoSends = bytes => listeners.forEach(fn => { fn({ data: new Uint8Array(bytes) }); });
         navigator.requestMIDIAccess = async options => {
             window.__midiOptions = options;
             if (deny || (denySysex && options?.sysex)) throw new DOMException('Denied', 'NotAllowedError');

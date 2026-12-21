@@ -219,14 +219,14 @@
         listen() {
             const t = this;
             if (!t._access) return;
-            t._access.inputs.forEach(port => port.removeEventListener('midimessage', t._onMessage));
+            t._access.inputs.forEach(port => { port.removeEventListener('midimessage', t._onMessage); });
             const input = t._access.inputs.get(t._input.value);
             input?.addEventListener('midimessage', t._onMessage);
         },
         updateControls() {
             const t = this;
             const disabled = !t.output();
-            t._needsOutput.forEach(el => el.disabled = disabled);
+            t._needsOutput.forEach(el => { el.disabled = disabled; });
         },
         send(bytes, at) {
             const output = this.output();
@@ -262,14 +262,14 @@
             if (!output) return;
             const send = (bytes, at) => output.send(bytes, at);
             if (useMaster) send(masterVolume(0));
-            controllers.forEach(([number, value]) => send([0xB0 | status, number, value]));
+            controllers.forEach(([number, value]) => { send([0xB0 | status, number, value]); });
             send([0x90 | status, TEST_NOTE, velocity]);
             const start = performance.now();
             // All Sound Off cuts the sound at once. The note stays held, so its light may stay on.
             if (soundOff) send([0xB0 | status, 120, 0], start + 20);
             const end = start + TEST_HOLD_MS;
             send([0x80 | status, TEST_NOTE, 0], end);
-            controllers.forEach(([number, , restore]) => send([0xB0 | status, number, restore], end + 50));
+            controllers.forEach(([number, , restore]) => { send([0xB0 | status, number, restore], end + 50); });
             if (useMaster) send(masterVolume(0x3FFF), end + 50);
             row.played = true;
             t.setStatus(`Played middle C on channel ${channel} for ${TEST_HOLD_MS / 1000} seconds. Tick Lit or Sound for what the piano did.`);
